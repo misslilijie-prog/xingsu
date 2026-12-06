@@ -1,1125 +1,1217 @@
-```html
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2563eb">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1120">
+<title>星酥网络 - 稳定高速网络服务</title>
+<meta name="description" content="星酥网络，稳定高速的网络服务。注册免费试用5GB流量，7天有效。">
 
-<title>星酥网络 — 星河万里 一触即达</title>
-<meta name="description" content="星酥网络，全球高速加密节点，多端兼容，灵活选择订阅套餐，让连接更简单。">
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='20%25' y1='10%25' x2='80%25' y2='90%25'%3E%3Cstop offset='0%25' stop-color='%2356ccf2'/%3E%3Cstop offset='100%25' stop-color='%231664d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='%23ffffff'/%3E%3Ccircle cx='60' cy='60' r='44' fill='url(%23g)'/%3E%3Cpath d='M60 31 C63 49 71 57 89 60 C71 63 63 71 60 89 C57 71 49 63 31 60 C49 57 57 49 60 31 Z' fill='%23ffffff'/%3E%3Cpath d='M44 82 A 28 28 0 0 1 39 42' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' opacity='0.75'/%3E%3Ccircle cx='44' cy='82' r='4.5' fill='%23ffffff'/%3E%3Cpath d='M76 38 A 28 28 0 0 1 81 78' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' opacity='0.75'/%3E%3Ccircle cx='81' cy='43' r='4.5' fill='%23ffffff'/%3E%3C/svg%3E">
 
-<link rel="icon" type="image/svg+xml" href="/suyun/logo.svg?v=xingsu-20261206">
+<!-- Crisp 网页在线客服 -->
+<script>
+window.$crisp = [];
+window.CRISP_WEBSITE_ID = "99a742bc-f49e-4de7-8aee-852e455e5a59";
 
-<!-- 保留客服样式 -->
-<link rel="stylesheet" href="/suyun/support.css?v=20261110-1">
+/* 隐藏 Crisp 默认悬浮入口 */
+window.$crisp.push(["do", "chat:hide"]);
+
+(function () {
+    const d = document;
+    const s = d.createElement("script");
+    s.src = "https://client.crisp.chat/l.js";
+    s.async = true;
+    d.getElementsByTagName("head")[0].appendChild(s);
+})();
+</script>
 
 <style>
 :root {
-  color-scheme: light;
-  --bg:#f7faff;
-  --card:#fff;
-  --ink:#181818;
-  --muted:#828282;
-  --line:#e7e7e7;
-  --blue:#2563eb;
-  --soft:#eff6ff;
-  --shadow:0 12px 32px #15151506;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.82);
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1a73e8;
+    --primary-light: #38bdf8;
+    --border: #e2e8f0;
+    --soft: #eff6ff;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    --shadow-hover: 0 18px 40px rgba(26, 115, 232, 0.12);
 }
 
 [data-theme="dark"] {
-  color-scheme:dark;
-  --bg:#121212;
-  --card:#1b1b1b;
-  --ink:#efefef;
-  --muted:#a0a0a0;
-  --line:#303030;
-  --soft:#172a49;
-  --shadow:none;
+    --bg: #080d1a;
+    --card: #111827;
+    --nav-bg: rgba(17, 24, 39, 0.82);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-light: #38bdf8;
+    --border: #1e293b;
+    --soft: rgba(59, 130, 246, 0.14);
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 18px 40px rgba(56, 189, 248, 0.15);
 }
 
-* { box-sizing:border-box; }
+*, *::before, *::after {
+    box-sizing: border-box;
+}
 
 html {
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:15px/1.7 -apple-system,BlinkMacSystemFont,
-  "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
 }
 
-a { color:inherit;text-decoration:none; }
-button { font:inherit;cursor:pointer; }
-
-.wrap {
-  width:min(1120px,calc(100% - 40px));
-  margin:auto;
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-.topbar {
-  background:linear-gradient(110deg,#2563eb,#60a5fa,#2563eb);
-  color:white;
-  text-align:center;
-  padding:9px 15px;
-  font-size:12px;
-  letter-spacing:1px;
+button {
+    font: inherit;
 }
 
-.nav {
-  border-bottom:1px solid var(--line);
+.container {
+    width: min(1120px, calc(100% - 36px));
+    margin: auto;
+}
+
+/* 顶部导航 */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 .nav-inner {
-  height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-size:18px;
-  font-weight:750;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
 }
 
-.brand img {
-  width:36px;
-  height:36px;
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(26, 115, 232, 0.2);
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
 }
 
-.brand small {
-  color:var(--muted);
-  font-size:12px;
-  font-weight:400;
+.brand:hover .brand-logo {
+    transform: rotate(-6deg) scale(1.04);
 }
 
-.actions {
-  display:flex;
-  align-items:center;
-  gap:10px;
+.brand-logo svg {
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
-.btn {
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  padding:10px 20px;
-  min-height:43px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:11px;
-  color:var(--ink);
-  font-size:14px;
-  font-weight:650;
-  transition:.2s;
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.btn:hover {
-  transform:translateY(-2px);
+.nav-link {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: color 0.2s, background 0.2s;
 }
 
-.btn.primary {
-  background:linear-gradient(110deg,#2563eb,#60a5fa);
-  border-color:#3b82f6;
-  color:white;
+.nav-link:hover {
+    color: var(--primary);
+    background: var(--soft);
 }
 
 .theme-btn {
-  width:42px;
-  padding:8px;
-  font-size:19px;
+    width: 40px;
+    height: 40px;
+    margin-left: 4px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, transform 0.2s;
 }
 
+.theme-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+/* 首屏 */
 .hero {
-  text-align:center;
-  padding:95px 0 65px;
+    position: relative;
+    padding: 90px 0 70px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(26, 115, 232, 0.1), transparent 50%);
 }
 
-.eyebrow {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:30px;
-  font-size:12px;
-  padding:5px 14px;
-  color:var(--muted);
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 99px;
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
-.dot {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#3b82f6;
+.hero-tag-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
-h1 {
-  font-size:clamp(38px,5.1vw,60px);
-  line-height:1.3;
-  letter-spacing:-2px;
-  margin:25px 0 20px;
-  font-weight:800;
+.hero h1 {
+    margin: 26px 0 18px;
+    font-size: clamp(34px, 5.5vw, 56px);
+    line-height: 1.22;
+    font-weight: 900;
+    letter-spacing: -1px;
 }
 
-.gradient {
-  background:linear-gradient(110deg,#1d4ed8,#60a5fa,#1d4ed8);
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
+.gradient-text {
+    background: linear-gradient(115deg, #1a73e8 0%, #38bdf8 100%);
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
 }
 
-.lead {
-  color:var(--muted);
-  font-size:16px;
+.hero-desc {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.85;
 }
 
-.lead strong {
-  color:var(--blue);
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 34px;
 }
 
-.trial {
-  display:inline-flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  margin:23px auto 0;
-  padding:10px 17px;
-  border:1px solid #bfdbfe;
-  border-radius:30px;
-  background:var(--soft);
-  color:#2855a9;
-  font-size:13px;
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
-[data-theme="dark"] .trial {
-  color:#93c5fd;
-  border-color:#294c78;
+.btn:hover {
+    transform: translateY(-2px);
 }
 
-.hero-cta {
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  margin-top:28px;
+.btn-primary {
+    background: linear-gradient(120deg, #1a73e8, #2b95ff);
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(26, 115, 232, 0.28);
 }
 
-.ticket {
-  display:flex;
-  align-items:center;
-  gap:20px;
-  max-width:610px;
-  text-align:left;
-  margin:40px auto 0;
-  padding:22px;
-  border:1px solid var(--line);
-  border-radius:17px;
-  background:var(--card);
-  box-shadow:var(--shadow);
+.btn-primary:hover {
+    box-shadow: 0 12px 28px rgba(26, 115, 232, 0.36);
 }
 
-.ticket-icon {
-  font-size:22px;
-  font-weight:800;
-  color:var(--blue);
-  border-right:1px dashed var(--line);
-  padding-right:20px;
-  white-space:nowrap;
+.btn-secondary {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
 }
 
-.ticket-icon small {
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  font-weight:400;
+.btn-secondary:hover {
+    border-color: var(--primary);
 }
 
-.ticket strong { font-size:14px; }
-
-.ticket p {
-  font-size:12px;
-  color:var(--muted);
-  margin:5px 0 0;
-}
-
-.circle {
-  margin-left:auto;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  width:36px;
-  height:36px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#bfdbfe,#2563eb);
-  color:white;
-}
-
+/* 优势 */
 .features {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:17px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 10px 0 65px;
 }
 
 .feature {
-  padding:25px 21px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:16px;
-  box-shadow:var(--shadow);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.feature:hover {
+    transform: translateY(-3px);
+    border-color: rgba(26, 115, 232, 0.4);
 }
 
 .feature-icon {
-  font-size:25px;
-  color:var(--blue);
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--soft);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
 }
 
 .feature h3 {
-  margin:10px 0 5px;
-  font-size:16px;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 8px;
 }
 
 .feature p {
-  color:var(--muted);
-  font-size:12px;
-  margin:0;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.75;
 }
 
+/* 套餐区域 */
 .section {
-  padding:82px 0 0;
+    padding: 35px 0 75px;
 }
 
-.section-head {
-  text-align:center;
-  margin-bottom:35px;
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
 }
 
-.overline {
-  color:var(--blue);
-  font-size:11px;
-  letter-spacing:3px;
-  font-weight:700;
+.section-heading h2 {
+    font-size: 32px;
+    font-weight: 850;
+    margin: 0 0 10px;
 }
 
-.section h2 {
-  font-size:29px;
-  margin:8px 0;
-  letter-spacing:-1px;
+.section-heading p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
 }
 
-.section-head p {
-  color:var(--muted);
-  font-size:13px;
-  margin:0;
+.plan-group-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 38px 0 18px;
+}
+
+.plan-group-title span {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
 }
 
 .plans {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
 }
 
 .plan {
-  position:relative;
-  padding:29px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:18px;
-  box-shadow:var(--shadow);
-  transition:.2s;
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
 }
 
 .plan:hover {
-  transform:translateY(-4px);
-  border-color:#93c5fd;
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-hover);
 }
 
 .plan.recommended {
-  border:1px solid #60a5fa;
+    border: 2px solid var(--primary);
 }
 
-.plan-label {
-  display:inline-block;
-  padding:4px 10px;
-  border-radius:20px;
-  background:var(--soft);
-  color:var(--blue);
-  font-size:11px;
-  font-weight:700;
-  margin-bottom:12px;
+.plan-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    color: #ffffff;
+    background: linear-gradient(115deg, #1a73e8, #38bdf8);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.25);
 }
 
-.plan h3 {
-  font-size:19px;
-  margin:0 0 4px;
+.plan-name {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 6px;
 }
 
-.plan-sub {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.plan-traffic {
-  font-size:35px;
-  font-weight:800;
-  color:var(--blue);
-  margin:17px 0 0;
-  line-height:1.3;
-}
-
-.plan-traffic small {
-  font-size:14px;
-  font-weight:500;
-}
-
-.plan-desc {
-  color:var(--muted);
-  font-size:12px;
-  margin:5px 0 18px;
+.plan-subtitle {
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .plan-price {
-  font-size:32px;
-  font-weight:800;
-  margin:12px 0 2px;
+    margin: 22px 0 18px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.plan-price .currency {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.plan-price strong {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
 }
 
 .plan-price small {
-  font-size:13px;
-  font-weight:400;
-  color:var(--muted);
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: 2px;
 }
 
-.plan-note {
-  font-size:12px;
-  color:var(--muted);
+.plan-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0 20px;
 }
 
-.plan ul {
-  list-style:none;
-  padding:15px 0 0;
-  margin:15px 0 0;
-  border-top:1px solid var(--line);
+.plan-details {
+    display: grid;
+    gap: 13px;
+    margin-bottom: 26px;
+    flex: 1;
 }
 
-.plan li {
-  font-size:13px;
-  margin:9px 0;
+.plan-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
 }
 
-.plan li::before {
-  content:"✓";
-  color:#2563eb;
-  font-weight:800;
-  margin-right:9px;
+.plan-detail span:first-child {
+    color: var(--muted);
+}
+
+.plan-detail span:last-child {
+    text-align: right;
+    font-weight: 600;
 }
 
 .plan .btn {
-  width:100%;
-  margin-top:20px;
+    width: 100%;
 }
 
-.flow-section {
-  margin-top:65px;
+/* 试用宣传 */
+.trial {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 42px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #1565d8 0%, #2b95ff 60%, #48c6ef 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 10px 0 75px;
+    box-shadow: 0 16px 38px rgba(26, 115, 232, 0.25);
 }
 
-.flow-title {
-  text-align:center;
-  margin-bottom:25px;
+.trial h2 {
+    font-size: 25px;
+    font-weight: 850;
+    margin: 0 0 8px;
 }
 
-.flow-title h2 {
-  font-size:25px;
-  margin:5px 0;
+.trial p {
+    margin: 0;
+    opacity: 0.92;
+    font-size: 14.5px;
+    line-height: 1.75;
 }
 
-.flow-title p {
-  color:var(--muted);
-  font-size:13px;
+.trial .btn {
+    background: #ffffff;
+    color: #1565d8;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
-.flow-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
-}
-
-.flow-card {
-  position:relative;
-  padding:28px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:var(--card);
-  box-shadow:var(--shadow);
-}
-
-.flow-code {
-  color:var(--blue);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-
-.flow-card h3 {
-  margin:9px 0;
-  font-size:18px;
-}
-
-.flow-card .plan-traffic {
-  margin-top:13px;
-}
-
-.flow-card .plan-price {
-  margin-top:14px;
-}
-
-.steps {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-}
-
-.step {
-  padding:20px 10px;
-}
-
-.step em {
-  font-style:normal;
-  font-size:36px;
-  color:#93b7ee;
-  font-weight:300;
-}
-
-.step h3 {
-  margin:5px 0;
-}
-
-.step p {
-  color:var(--muted);
-  font-size:13px;
-}
-
-.faq {
-  max-width:780px;
-  margin:auto;
-}
-
-details {
-  border-bottom:1px solid var(--line);
-  padding:18px 0;
-}
-
-summary {
-  list-style:none;
-  cursor:pointer;
-  font-weight:600;
-  padding-right:25px;
-  position:relative;
-}
-
-summary::-webkit-details-marker {
-  display:none;
-}
-
-summary::after {
-  content:"+";
-  position:absolute;
-  right:2px;
-  color:var(--blue);
-  font-size:22px;
-  top:-4px;
-}
-
-details[open] summary::after {
-  content:"−";
-}
-
-details p {
-  color:var(--muted);
-  font-size:13px;
-  margin:12px 0 2px;
-}
-
-.closing {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:35px;
-  margin:75px 0 60px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:18px;
-}
-
-.closing h2 {
-  font-size:23px;
-  margin:0;
-}
-
-.closing p {
-  color:var(--muted);
-  font-size:13px;
-  margin:5px 0 0;
-}
-
-footer {
-  border-top:1px solid var(--line);
-  padding:28px 0;
-}
-
-.footer-inner {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:var(--muted);
-  font-size:12px;
+/* 页脚 */
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
 }
 
 .footer-brand {
-  display:flex;
-  align-items:center;
-  gap:9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 6px;
 }
 
-.footer-brand img {
-  width:26px;
-  height:26px;
+.footer-brand svg {
+    width: 26px;
+    height: 26px;
 }
 
-.footer-links {
-  display:flex;
-  gap:22px;
+.footer strong {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 800;
 }
 
-.copyright {
-  text-align:center;
-  font-size:10px;
-  color:var(--muted);
-  margin-top:20px;
+/* =========================
+   右下角在线客服菜单
+========================= */
+.service-box {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
 }
 
-@media(max-width:760px) {
-  .wrap { width:calc(100% - 36px); }
+/* 展开的客服选项 */
+.service-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 205px;
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.18);
 
-  .topbar {
-    font-size:10px;
-    letter-spacing:0;
-  }
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px) scale(0.96);
+    transform-origin: bottom right;
+    pointer-events: none;
 
-  .nav-inner { height:68px; }
-
-  .brand { font-size:16px; }
-  .brand small { display:none; }
-
-  .actions { gap:6px; }
-
-  .actions .btn {
-    padding:8px 12px;
-    min-height:38px;
-    font-size:12px;
-  }
-
-  .hero { padding:65px 0 40px; }
-
-  h1 {
-    font-size:clamp(32px,8vw,45px);
-    letter-spacing:-1px;
-  }
-
-  .lead { font-size:14px; }
-
-  .ticket {
-    gap:12px;
-    padding:17px;
-  }
-
-  .ticket-icon {
-    font-size:17px;
-    padding-right:12px;
-  }
-
-  .ticket p { font-size:11px; }
-
-  .features {
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
-  }
-
-  .feature { padding:20px 16px; }
-
-  .section { padding-top:60px; }
-
-  .section h2 { font-size:25px; }
-
-  .plans,.flow-grid {
-    grid-template-columns:1fr;
-  }
-
-  .plan,.flow-card { padding:24px; }
-
-  .steps {
-    grid-template-columns:1fr;
-    gap:0;
-  }
-
-  .step {
-    display:grid;
-    grid-template-columns:48px 1fr;
-    padding:12px 0;
-  }
-
-  .step em { grid-row:1/3; }
-
-  .closing {
-    flex-direction:column;
-    align-items:flex-start;
-    gap:20px;
-    padding:25px;
-    margin:50px 0 40px;
-  }
-
-  .footer-inner {
-    flex-direction:column;
-    align-items:flex-start;
-    gap:20px;
-  }
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
 }
 
-@media(max-width:380px) {
-  .features { grid-template-columns:1fr; }
-  .hero-cta .btn { padding:9px 13px; }
+.service-box.open .service-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
 }
 
-@media(prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto; }
-  * { transition:none!important; }
+.service-menu-title {
+    padding: 2px 7px 7px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.service-option {
+    width: 100%;
+    min-height: 44px;
+    border: none;
+    border-radius: 11px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.service-option:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+
+.service-option svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.telegram-option {
+    background: #229ed9;
+}
+
+.crisp-option {
+    background: #1a73e8;
+}
+
+/* 唯一显示的在线客服主按钮 */
+.service-main-btn {
+    min-width: 154px;
+    min-height: 48px;
+    border: none;
+    border-radius: 99px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #ffffff;
+    background: linear-gradient(120deg, #1a73e8, #38a9f5);
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 8px 24px rgba(26, 115, 232, 0.35);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-main-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(26, 115, 232, 0.42);
+}
+
+.service-main-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+.service-arrow {
+    width: 13px !important;
+    height: 13px !important;
+    transition: transform 0.2s ease;
+}
+
+.service-box.open .service-arrow {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 720px) {
+    .container {
+        width: min(100% - 28px, 540px);
+    }
+
+    .nav-inner {
+        height: 64px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .brand-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .nav-link {
+        display: none;
+    }
+
+    .hero {
+        padding: 64px 0 48px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-desc {
+        font-size: 14.5px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding-bottom: 40px;
+    }
+
+    .plans {
+        grid-template-columns: 1fr;
+    }
+
+    .plan-group-title {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .trial {
+        padding: 28px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .trial .btn {
+        width: 100%;
+    }
+
+    .service-box {
+        right: 14px;
+        bottom: 16px;
+    }
+
+    .service-main-btn {
+        min-width: 145px;
+        min-height: 46px;
+        padding: 11px 17px;
+        font-size: 13px;
+    }
+
+    .service-menu {
+        width: 195px;
+    }
 }
 </style>
-
-<script>
-try {
-  if(localStorage.getItem("suyun-theme")==="dark") {
-    document.documentElement.dataset.theme="dark";
-  }
-} catch(e) {}
-</script>
 </head>
 
 <body>
 
-<div class="topbar">
-  <b>星酥网络 xingsugo.com</b>
-  让每一次连接，都更简单
-</div>
+<!-- 导航 -->
+<header class="navbar">
+    <div class="container nav-inner">
+        <a class="brand" href="#">
+            <span class="brand-logo" aria-hidden="true">
+                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#e8f1fd"/>
+                        </linearGradient>
+                        <linearGradient id="logoSphere" x1="20%" y1="10%" x2="80%" y2="90%">
+                            <stop offset="0%" stop-color="#56ccf2"/>
+                            <stop offset="45%" stop-color="#228be6"/>
+                            <stop offset="100%" stop-color="#1458c4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="116" height="116" rx="28" fill="url(#logoOuter)" stroke="#dbeafe" stroke-width="2"/>
+                    <circle cx="60" cy="60" r="43" fill="url(#logoSphere)"/>
+                    <path d="M60 30 C63 49 71 57 90 60 C71 63 63 71 60 90 C57 71 49 63 30 60 C49 57 57 49 60 30 Z" fill="#ffffff"/>
+                    <path d="M44 82 A 27 27 0 0 1 39 43" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+                    <circle cx="44" cy="82" r="4.5" fill="#ffffff"/>
+                    <path d="M76 38 A 27 27 0 0 1 81 77" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+                    <circle cx="81" cy="43" r="4.5" fill="#ffffff"/>
+                </svg>
+            </span>
+            <span>星酥网络</span>
+        </a>
 
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="/" aria-label="星酥网络首页">
-      <img src="/suyun/logo.svg?v=xingsu-20261206" alt="星酥网络">
-      星酥网络
-      <small>xingsugo.com</small>
-    </a>
-
-    <nav class="actions">
-      <button class="btn theme-btn" id="theme-toggle" aria-label="切换主题">☾</button>
-      <a class="btn primary" href="https://go.xingsugo.uk/">访问官网</a>
-    </nav>
-  </div>
+        <div class="nav-right">
+            <a class="nav-link" href="#features">服务优势</a>
+            <a class="nav-link" href="#plans">套餐价格</a>
+            <a class="nav-link" href="#trial">免费试用</a>
+            <button class="theme-btn" id="themeToggle" type="button" aria-label="切换深浅色主题">☀️</button>
+        </div>
+    </div>
 </header>
 
-<main class="wrap">
-
-<!-- 首页 -->
+<!-- 首屏 -->
 <section class="hero">
-
-  <div class="eyebrow">
-    <i class="dot"></i>
-    多端使用 · 订阅管理 · 简单连接
-  </div>
-
-  <h1>
-    星河万里 <span class="gradient">一触即达</span>
-  </h1>
-
-  <div class="lead">
-    <strong>星酥网络 · 全球高速加密节点</strong>
-    <div>为您的每一次跨境连接提供丝滑体验。</div>
-    <div>让世界，触手可及</div>
-  </div>
-
-  <div class="trial">
-    <b>新人专享</b>
-    <strong>注册免费试用</strong>
-    <span>5GB 流量 · 7天有效</span>
-  </div>
-
-  <div class="hero-cta">
-    <a class="btn primary" href="https://go.xingsugo.uk/">访问官网 →</a>
-    <a class="btn" href="#pricing">查看套餐</a>
-  </div>
-
-  <a class="ticket" href="https://go.xingsugo.uk/">
-    <div class="ticket-icon">
-      星酥网络
-      <small>xingsugo.com</small>
-    </div>
-    <div>
-      <strong>你的专属订阅管理中心</strong>
-      <p>查看套餐、流量用量与到期时间，轻松管理每一次连接。</p>
-    </div>
-    <span class="circle">→</span>
-  </a>
-
-</section>
-
-<!-- 服务功能 -->
-<section class="features">
-
-  <article class="feature">
-    <div class="feature-icon">⚡</div>
-    <h3>便捷订阅</h3>
-    <p>在用户中心获取专属订阅链接，快速完成配置。</p>
-  </article>
-
-  <article class="feature">
-    <div class="feature-icon">🌐</div>
-    <h3>全球连接</h3>
-    <p>多种节点选择，让网络连接更加灵活。</p>
-  </article>
-
-  <article class="feature">
-    <div class="feature-icon">📱</div>
-    <h3>多端使用</h3>
-    <p>支持 Windows、macOS、Android、iOS 等平台。</p>
-  </article>
-
-  <article class="feature">
-    <div class="feature-icon">🛡️</div>
-    <h3>简单管理</h3>
-    <p>套餐、订单、流量和订阅统一管理。</p>
-  </article>
-
-</section>
-
-<!-- 周期订阅 -->
-<section class="section" id="pricing">
-
-  <div class="section-head">
-    <div class="overline">PLANS & PRICING</div>
-    <h2>选择适合你的连接方式</h2>
-    <p>按周期订阅，每30天重置对应额度，选择适合你的付款周期。</p>
-  </div>
-
-  <div class="plans">
-
-    <!-- 套餐一 -->
-    <article class="plan">
-
-      <div class="plan-label">新人专享</div>
-
-      <h3>新人基础套餐</h3>
-      <div class="plan-sub">周期订阅</div>
-
-      <div class="plan-traffic">
-        50GB <small>每30天</small>
-      </div>
-
-      <p class="plan-desc">每个流量周期，都有充足的连接空间。</p>
-
-      <div class="plan-price">
-        ¥9.99 <small>/ 30天</small>
-      </div>
-
-      <div class="plan-note">按30天付费，灵活开始。</div>
-
-      <ul>
-        <li>每30天重置 50 GB 流量</li>
-        <li>2台设备同时使用</li>
-        <li>兼容常见平台客户端</li>
-      </ul>
-
-      <a class="btn primary" href="https://go.xingsugo.uk/">
-        访问官网 →
-      </a>
-
-    </article>
-
-    <!-- 套餐二 -->
-    <article class="plan recommended">
-
-      <div class="plan-label">🔥 经典推荐</div>
-
-      <h3>🔥经典套餐108G</h3>
-      <div class="plan-sub">周期订阅</div>
-
-      <div class="plan-traffic">
-        108GB <small>每30天</small>
-      </div>
-
-      <p class="plan-desc">每个流量周期，都有充足的连接空间。</p>
-
-      <div class="plan-price">
-        ¥15.88 <small>/ 30天</small>
-      </div>
-
-      <div class="plan-note">按30天付费，灵活开始。</div>
-
-      <ul>
-        <li>每30天重置 108 GB 流量</li>
-        <li>2台设备同时使用</li>
-        <li>兼容常见平台客户端</li>
-      </ul>
-
-      <a class="btn primary" href="https://go.xingsugo.uk/">
-        访问官网 →
-      </a>
-
-    </article>
-
-  </div>
-
-  <!-- 独立流量包 -->
-  <div class="flow-section">
-
-    <div class="flow-title">
-      <div class="overline">TRAFFIC PACKAGES</div>
-      <h2>独立流量包</h2>
-      <p>提供不同有效期，按需安排总流量使用。</p>
-    </div>
-
-    <div class="flow-grid">
-
-      <!-- T001 -->
-      <article class="flow-card">
-
-        <div class="flow-code">T001</div>
-
-        <h3>迷你流量包80G</h3>
-
-        <div class="plan-sub">按需使用</div>
-
-        <div class="plan-traffic">
-          80GB <small>总流量</small>
+    <div class="container">
+        <div class="hero-tag">
+            <span class="hero-tag-dot"></span>
+            星酥网络 · 稳定连接每一刻
         </div>
 
-        <p class="plan-desc">90天内，按自己的节奏安排使用。</p>
+        <h1>
+            星酥你的开拓之路<br>
+            <span class="gradient-text">为你保驾护航</span>
+        </h1>
 
-        <div class="plan-price">
-          ¥20.88 <small>/ 90天</small>
+        <p class="hero-desc">
+            专注稳定、高效的网络连接体验。简单注册，轻松上手。
+            全面支持多平台主流客户端，让每一次连接都疾速流畅。
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn btn-primary" href="https://go.xingsugo.uk/" target="_blank" rel="noopener">
+                立即选购 →
+            </a>
+            <a class="btn btn-secondary" href="#plans">
+                查看套餐
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 优势 -->
+<section class="container" id="features">
+    <div class="features">
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>稳定高速连接</h3>
+            <p>持续优化全球优质网络线路，低延迟高带宽，提供流畅稳定的连接体验。</p>
         </div>
 
-        <div class="plan-note">一次购买，有效期内使用总流量。</div>
+        <div class="feature">
+            <div class="feature-icon">🌐</div>
+            <h3>全平台客户端支持</h3>
+            <p>完美兼容主流代理客户端，轻松覆盖手机、平板与电脑等多设备使用需求。</p>
+        </div>
 
-        <ul>
-          <li>总流量 80 GB，不按月重置</li>
-          <li>有效期 90 天</li>
-          <li>2台设备同时使用</li>
-          <li>兼容常见平台客户端</li>
-        </ul>
+        <div class="feature">
+            <div class="feature-icon">🛡️</div>
+            <h3>实时响应客服</h3>
+            <p>提供 Telegram 机器人与网页在线双通道客服，遇到任何问题随时联系解答。</p>
+        </div>
+    </div>
+</section>
 
-        <a class="btn primary" href="https://go.xingsugo.uk/">
-          访问官网 →
+<!-- 套餐 -->
+<section class="section container" id="plans">
+    <div class="section-heading">
+        <h2>选择适合你的套餐</h2>
+        <p>透明定价，按需选择，注册即可快速开通使用</p>
+    </div>
+
+    <div class="plan-group-title">
+        按周期订阅
+        <span>每 30 天自动重置对应流量额度</span>
+    </div>
+
+    <div class="plans">
+        <article class="plan">
+            <div class="plan-name">新人基础套餐</div>
+            <div class="plan-subtitle">适合日常轻量浏览与学习</div>
+
+            <div class="plan-price">
+                <span class="currency">¥</span>
+                <strong>9.99</strong>
+                <small>/ 30天</small>
+            </div>
+
+            <div class="plan-divider"></div>
+
+            <div class="plan-details">
+                <div class="plan-detail">
+                    <span>流量额度</span>
+                    <span>50GB / 30天</span>
+                </div>
+                <div class="plan-detail">
+                    <span>重置规则</span>
+                    <span>每 30 天重置 50GB</span>
+                </div>
+                <div class="plan-detail">
+                    <span>同时在线</span>
+                    <span>2 台设备</span>
+                </div>
+                <div class="plan-detail">
+                    <span>客户端支持</span>
+                    <span>兼容主流全平台</span>
+                </div>
+            </div>
+
+            <a class="btn btn-secondary" href="https://go.xingsugo.uk/" target="_blank" rel="noopener">
+                立即购买
+            </a>
+        </article>
+
+        <article class="plan recommended">
+            <div class="plan-badge">🔥 热门推荐</div>
+            <div class="plan-name">经典套餐 108G</div>
+            <div class="plan-subtitle">高性价比首选，满足日常高清流媒体</div>
+
+            <div class="plan-price">
+                <span class="currency">¥</span>
+                <strong>15.88</strong>
+                <small>/ 30天</small>
+            </div>
+
+            <div class="plan-divider"></div>
+
+            <div class="plan-details">
+                <div class="plan-detail">
+                    <span>流量额度</span>
+                    <span>108GB / 30天</span>
+                </div>
+                <div class="plan-detail">
+                    <span>重置规则</span>
+                    <span>每 30 天重置 108GB</span>
+                </div>
+                <div class="plan-detail">
+                    <span>同时在线</span>
+                    <span>2 台设备</span>
+                </div>
+                <div class="plan-detail">
+                    <span>客户端支持</span>
+                    <span>兼容主流全平台</span>
+                </div>
+            </div>
+
+            <a class="btn btn-primary" href="https://go.xingsugo.uk/" target="_blank" rel="noopener">
+                立即购买
+            </a>
+        </article>
+    </div>
+
+    <div class="plan-group-title">
+        独立流量包
+        <span>一次性获得固定总流量，有效期内随心使用</span>
+    </div>
+
+    <div class="plans">
+        <article class="plan">
+            <div class="plan-name">T001 迷你流量包 80G</div>
+            <div class="plan-subtitle">长效备用，低频使用不浪费</div>
+
+            <div class="plan-price">
+                <span class="currency">¥</span>
+                <strong>20.88</strong>
+                <small>/ 90天</small>
+            </div>
+
+            <div class="plan-divider"></div>
+
+            <div class="plan-details">
+                <div class="plan-detail">
+                    <span>总流量包</span>
+                    <span>80GB</span>
+                </div>
+                <div class="plan-detail">
+                    <span>有效时长</span>
+                    <span>90 天</span>
+                </div>
+                <div class="plan-detail">
+                    <span>重置规则</span>
+                    <span>不按月重置（用完为止）</span>
+                </div>
+                <div class="plan-detail">
+                    <span>同时在线</span>
+                    <span>2 台设备</span>
+                </div>
+                <div class="plan-detail">
+                    <span>客户端支持</span>
+                    <span>兼容主流全平台</span>
+                </div>
+            </div>
+
+            <a class="btn btn-secondary" href="https://go.xingsugo.uk/" target="_blank" rel="noopener">
+                立即购买
+            </a>
+        </article>
+
+        <article class="plan">
+            <div class="plan-name">T002 基础流量包 150G</div>
+            <div class="plan-subtitle">半年超长有效期，充足流量储备</div>
+
+            <div class="plan-price">
+                <span class="currency">¥</span>
+                <strong>34.88</strong>
+                <small>/ 180天</small>
+            </div>
+
+            <div class="plan-divider"></div>
+
+            <div class="plan-details">
+                <div class="plan-detail">
+                    <span>总流量包</span>
+                    <span>150GB</span>
+                </div>
+                <div class="plan-detail">
+                    <span>有效时长</span>
+                    <span>180 天</span>
+                </div>
+                <div class="plan-detail">
+                    <span>重置规则</span>
+                    <span>不按月重置（用完为止）</span>
+                </div>
+                <div class="plan-detail">
+                    <span>同时在线</span>
+                    <span>2 台设备</span>
+                </div>
+                <div class="plan-detail">
+                    <span>客户端支持</span>
+                    <span>兼容主流全平台</span>
+                </div>
+            </div>
+
+            <a class="btn btn-secondary" href="https://go.xingsugo.uk/" target="_blank" rel="noopener">
+                立即购买
+            </a>
+        </article>
+    </div>
+</section>
+
+<!-- 免费试用 -->
+<section class="container" id="trial">
+    <div class="trial">
+        <div>
+            <h2>🎁 新用户免费体验</h2>
+            <p>注册即可免费领取 5GB 体验流量，7 天有效。先实际测速体验，满意再选择适合自己的套餐。</p>
+        </div>
+
+        <a class="btn" href="https://go.xingsugo.uk/" target="_blank" rel="noopener">
+            免费注册试用 →
         </a>
-
-      </article>
-
-      <!-- T002 -->
-      <article class="flow-card">
-
-        <div class="flow-code">T002</div>
-
-        <h3>基础流量包150G</h3>
-
-        <div class="plan-sub">按需使用</div>
-
-        <div class="plan-traffic">
-          150GB <small>总流量</small>
-        </div>
-
-        <p class="plan-desc">180天内，按自己的节奏安排使用。</p>
-
-        <div class="plan-price">
-          ¥34.88 <small>/ 180天</small>
-        </div>
-
-        <div class="plan-note">一次购买，有效期内使用总流量。</div>
-
-        <ul>
-          <li>总流量 150 GB，不按月重置</li>
-          <li>有效期 180 天</li>
-          <li>2台设备同时使用</li>
-          <li>兼容常见平台客户端</li>
-        </ul>
-
-        <a class="btn primary" href="https://go.xingsugo.uk/">
-          访问官网 →
-        </a>
-
-      </article>
-
     </div>
-  </div>
-
 </section>
-
-<!-- 使用流程 -->
-<section class="section">
-
-  <div class="section-head">
-    <div class="overline">GET STARTED</div>
-    <h2>三步，开启你的连接</h2>
-    <p>从创建账户到导入订阅，每一步都简单清晰。</p>
-  </div>
-
-  <div class="steps">
-
-    <article class="step">
-      <em>01</em>
-      <h3>创建账户</h3>
-      <p>使用邮箱注册，进入你的专属用户中心。</p>
-    </article>
-
-    <article class="step">
-      <em>02</em>
-      <h3>选择套餐</h3>
-      <p>查看套餐内容，选择适合自己的流量和周期。</p>
-    </article>
-
-    <article class="step">
-      <em>03</em>
-      <h3>导入订阅</h3>
-      <p>按照使用文档安装客户端，并导入订阅链接。</p>
-    </article>
-
-  </div>
-
-</section>
-
-<!-- 常见问题 -->
-<section class="section">
-
-  <div class="section-head">
-    <div class="overline">QUESTIONS & ANSWERS</div>
-    <h2>你可能想了解</h2>
-  </div>
-
-  <div class="faq">
-
-    <details>
-      <summary>如何开始使用？</summary>
-      <p>访问官网注册账户，选择适合自己的套餐，购买后按照使用教程导入订阅即可。</p>
-    </details>
-
-    <details>
-      <summary>哪些设备可以使用？</summary>
-      <p>Windows、macOS、Android、iOS 等平台均有兼容客户端，具体以节点协议和使用文档为准。</p>
-    </details>
-
-    <details>
-      <summary>周期套餐和独立流量包有什么区别？</summary>
-      <p>周期套餐每30天重置对应流量额度；独立流量包则是在有效期内使用购买的总流量，不按月重置。</p>
-    </details>
-
-    <details>
-      <summary>一个套餐可以使用几台设备？</summary>
-      <p>当前展示的四款套餐均支持2台设备同时使用。</p>
-    </details>
-
-    <details>
-      <summary>在哪里查看流量和到期时间？</summary>
-      <p>登录官网用户中心，在仪表盘查看套餐、已用流量及有效期。也可以绑定 Telegram 通知机器人进行查询。</p>
-    </details>
-
-    <details>
-      <summary>遇到问题怎么办？</summary>
-      <p>点击页面右下角的在线客服联系我们。</p>
-    </details>
-
-  </div>
-
-</section>
-
-<!-- 结束引导 -->
-<section class="closing">
-
-  <div>
-    <h2>下一程，从星酥开始。</h2>
-    <p>一个账户，管理你的套餐与订阅。</p>
-  </div>
-
-  <a class="btn primary" href="https://go.xingsugo.uk/">
-    立即开始 →
-  </a>
-
-</section>
-
-</main>
 
 <!-- 页脚 -->
-<footer>
-
-  <div class="wrap footer-inner">
-
-    <a class="footer-brand" href="/">
-      <img src="/suyun/logo.svg?v=xingsu-20261206" alt="">
-      星酥网络 · 让连接更简单
-    </a>
-
-    <nav class="footer-links">
-      <a href="/docs">使用文档</a>
-      <a href="https://go.xingsugo.uk/">访问官网</a>
-    </nav>
-
-  </div>
-
-  <div class="copyright">
-    © 2026 星酥网络 xingsugo.com
-  </div>
-
+<footer class="footer">
+    <div class="container">
+        <div class="footer-brand">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="footerSphere" x1="20%" y1="10%" x2="80%" y2="90%">
+                        <stop offset="0%" stop-color="#56ccf2"/>
+                        <stop offset="100%" stop-color="#1458c4"/>
+                    </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="116" height="116" rx="28" fill="#ffffff" stroke="#dbeafe" stroke-width="2"/>
+                <circle cx="60" cy="60" r="43" fill="url(#footerSphere)"/>
+                <path d="M60 30 C63 49 71 57 90 60 C71 63 63 71 60 90 C57 71 49 63 30 60 C49 57 57 49 60 30 Z" fill="#ffffff"/>
+                <path d="M44 82 A 27 27 0 0 1 39 43" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+                <circle cx="44" cy="82" r="4.5" fill="#ffffff"/>
+                <path d="M76 38 A 27 27 0 0 1 81 77" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+                <circle cx="81" cy="43" r="4.5" fill="#ffffff"/>
+            </svg>
+            <strong>星酥网络</strong>
+        </div>
+        <div>星酥你的开拓之路，为你保驾护航。</div>
+        <div>© 2026 星酥网络 · All Rights Reserved.</div>
+    </div>
 </footer>
 
-<!-- 深色/浅色模式 -->
-<script>
-const themeButton = document.getElementById("theme-toggle");
+<!-- 右下角在线客服：默认只显示一个按钮 -->
+<div class="service-box" id="serviceBox">
 
-function updateThemeButton() {
-  themeButton.textContent =
-    document.documentElement.dataset.theme === "dark" ? "☀" : "☾";
+    <!-- 展开的客服菜单 -->
+    <div class="service-menu"
+         id="serviceMenu"
+         aria-hidden="true">
+
+        <div class="service-menu-title">请选择客服渠道</div>
+
+        <!-- 网页在线客服 -->
+        <button class="service-option crisp-option"
+                type="button"
+                onclick="openCrispChat()">
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            网页在线客服
+        </button>
+
+        <!-- Telegram 客服 -->
+        <a class="service-option telegram-option"
+           href="https://t.me/xingsuwlbot"
+           target="_blank"
+           rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"
+                 fill="currentColor"
+                 aria-hidden="true">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            Telegram 客服
+        </a>
+    </div>
+
+    <!-- 唯一显示的主按钮 -->
+    <button class="service-main-btn"
+            id="serviceToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="serviceMenu">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+
+        <span>在线客服</span>
+
+        <svg class="service-arrow"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2.5"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+    </button>
+</div>
+
+<script>
+/* =========================
+   深浅色模式
+========================= */
+(function () {
+    const savedTheme = localStorage.getItem("xingsu-theme");
+    const prefersDark = window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    const theme = savedTheme || (prefersDark ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+    updateThemeButton(theme);
+})();
+
+function updateThemeButton(theme) {
+    const btn = document.getElementById("themeToggle");
+    if (btn) {
+        btn.textContent = theme === "dark" ? "🌙" : "☀️";
+    }
 }
 
-updateThemeButton();
+document.getElementById("themeToggle").addEventListener("click", function () {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
 
-themeButton.addEventListener("click", () => {
-
-  const next =
-    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-
-  if(next === "dark") {
-    document.documentElement.dataset.theme = "dark";
-  } else {
-    delete document.documentElement.dataset.theme;
-  }
-
-  try {
-    localStorage.setItem("suyun-theme", next);
-  } catch(e) {}
-
-  updateThemeButton();
-
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("xingsu-theme", next);
+    updateThemeButton(next);
 });
-</script>
 
-<!-- 保留原来的在线客服 -->
-<script defer src="/suyun/support.js?v=20261110-1"></script>
+/* =========================
+   在线客服菜单
+========================= */
+const serviceBox = document.getElementById("serviceBox");
+const serviceToggle = document.getElementById("serviceToggle");
+const serviceMenu = document.getElementById("serviceMenu");
+
+/* 展开或收起客服菜单 */
+function toggleServiceMenu() {
+    const isOpen = serviceBox.classList.toggle("open");
+
+    serviceToggle.setAttribute("aria-expanded", String(isOpen));
+    serviceMenu.setAttribute("aria-hidden", String(!isOpen));
+}
+
+function closeServiceMenu() {
+    serviceBox.classList.remove("open");
+    serviceToggle.setAttribute("aria-expanded", "false");
+    serviceMenu.setAttribute("aria-hidden", "true");
+}
+
+serviceToggle.addEventListener("click", function (event) {
+    event.stopPropagation();
+    toggleServiceMenu();
+});
+
+/* 点击菜单外部自动收起 */
+document.addEventListener("click", function (event) {
+    if (!serviceBox.contains(event.target)) {
+        closeServiceMenu();
+    }
+});
+
+/* 按 ESC 收起 */
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeServiceMenu();
+    }
+});
+
+/* =========================
+   打开 Crisp 网页客服
+========================= */
+function openCrispChat() {
+    closeServiceMenu();
+
+    if (window.$crisp && typeof window.$crisp.push === "function") {
+        /* 显示 Crisp 聊天窗口并打开对话 */
+        window.$crisp.push(["do", "chat:show"]);
+        window.$crisp.push(["do", "chat:open"]);
+    } else {
+        alert("在线客服正在加载中，请稍后再试。");
+    }
+}
+</script>
 
 </body>
 </html>
-```
